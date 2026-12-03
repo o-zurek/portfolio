@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Maxesport — mise en production d'un site interne · Oskar Zurek</title>
-<meta name="description" content="Stage 1re année BTS SIO SLAM chez Maxesport : versionnement, déploiement continu, restriction d'accès, intégration continue, nom de domaine.">
+<title>Maxesport — industrialiser la mise en production d'un site Next.js · Oskar Zurek</title>
+<meta name="description" content="Réalisation professionnelle — stage 1re année BTS SIO SLAM chez Maxesport : versionnement, intégration continue, déploiement continu, restriction d'accès, nom de domaine et tests.">
+<meta name="author" content="Oskar Zurek">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23171a1e'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23f7f7f4' text-anchor='middle'%3EOZ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -12,32 +14,79 @@
 </head>
 <body class="theme-blue">
 
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
 <header class="site">
   <div class="shell">
     <a class="site-name" href="index.html">Oskar Zurek</a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="Navigation principale">
       <a href="maxesport.html" aria-current="page">Maxesport</a>
       <a href="footbar.html">FOOTBAR</a>
+      <a href="competences.html">Compétences</a>
       <a href="https://github.com/o-zurek" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="contenu">
   <section class="case-hero shell">
-    <p class="eyebrow">Stage 1re année · 5 semaines · Maxesport</p>
+    <p class="eyebrow">Réalisation 01 · Stage 1re année · 5 semaines · Maxesport</p>
     <h1>Mettre en production un site qui n'existait que sur un poste de développeur</h1>
     <p class="role-line">Maxesport migrait sa boutique en ligne de WooCommerce vers Shopify. La documentation technique et les notes de version circulaient par messages et fichiers partagés — personne ne savait quelle version était en production.</p>
     <div class="meta-row">
       <span><strong>Contexte</strong>Migration WooCommerce → Shopify</span>
-      <span><strong>Mon rôle</strong>Mise en service, pas le développement</span>
-      <span><strong>Dépôt</strong>Privé — documentation interne</span>
+      <span><strong>Mon rôle</strong>Mise en production et qualité, pas le développement initial</span>
+      <span><strong>Stack</strong>Next.js · TypeScript · GitHub Actions · Netlify</span>
     </div>
+  </section>
+
+  <section class="block wide" aria-labelledby="fiche">
+    <h2 id="fiche">Fiche descriptive de la réalisation</h2>
+    <dl class="fiche">
+      <dt>Intitulé</dt>
+      <dd>Mise en production et industrialisation d'un site interne de documentation et de changelogs</dd>
+
+      <dt>Organisation</dt>
+      <dd>Maxesport — boutique en ligne, en cours de migration de WooCommerce vers Shopify</dd>
+
+      <dt>Besoin exprimé</dt>
+      <dd>Un site interne unique (changelogs + documentation technique), réservé aux membres de l'équipe, qui se met à jour seul quand le contenu change.</dd>
+
+      <dt>Existant fourni</dt>
+      <dd>Le code applicatif Next.js, développé par un salarié, fonctionnant uniquement en local.</dd>
+
+      <dt>Résultat attendu</dt>
+      <dd>Un service en ligne, à accès restreint, déployé automatiquement, sur un sous-domaine de l'entreprise en HTTPS.</dd>
+
+      <dt>Environnement technique</dt>
+      <dd>
+        <ul class="tags">
+          <li>Next.js 16</li><li>React 19</li><li>TypeScript 5</li><li>Tailwind CSS v4</li><li>Git / GitHub</li><li>GitHub Actions</li><li>Netlify</li><li>Netlify Identity</li><li>ESLint</li><li>Vitest</li>
+        </ul>
+      </dd>
+
+      <dt>Mes productions</dt>
+      <dd>
+        <ul>
+          <li>Dépôt Git structuré, branche <code>main</code> protégée</li>
+          <li>Workflow d'intégration continue <code>.github/workflows/ci.yml</code></li>
+          <li>Configuration de déploiement <code>netlify.toml</code></li>
+          <li>Garde d'accès par domaine email (composant <code>IdentityGate</code>)</li>
+          <li>Évolution d'interface livrée en Pull Request (React / Tailwind)</li>
+          <li>Enregistrement DNS CNAME et certificat HTTPS</li>
+          <li>README technique : installation, choix, limites</li>
+          <li>Tests unitaires Vitest — ajoutés après le stage, en travail personnel</li>
+        </ul>
+      </dd>
+
+      <dt>Accès aux productions</dt>
+      <dd>Dépôt privé : il contient de la documentation interne à Maxesport. Démonstration le jour de l'épreuve, accès en lecture sur demande.</dd>
+    </dl>
   </section>
 
   <section class="block">
     <p class="quote-opening">« J'ai pris un site qui n'existait que sur un poste de développeur et je l'ai amené jusqu'à un nom de domaine accessible à l'équipe, avec un déploiement automatique et des vérifications exécutées avant chaque mise en ligne. »</p>
-    <p>Un site interne en Next.js centralisait déjà les changelogs et la documentation des applications de l'entreprise. Il tournait sur la machine d'un développeur, nulle part ailleurs. Le code applicatif n'était pas le mien : ma mission portait sur tout ce qui sépare un code qui fonctionne d'un service réellement utilisable.</p>
+    <p>Le code applicatif n'était pas le mien : ma mission portait sur tout ce qui sépare un code qui fonctionne d'un service réellement utilisable — versionnement, contrôle qualité, hébergement, accès, nom de domaine et documentation.</p>
   </section>
 
   <section class="block wide">
@@ -64,15 +113,15 @@
         <span class="step-num">03</span>
         <div>
           <h3>Restriction de l'accès</h3>
-          <p>Trois options présentées à mon tuteur, avec coûts et limites de chacune. La solution retenue vérifie que l'adresse de messagerie de la personne connectée appartient au domaine de l'organisation.</p>
-          <p class="learned"><strong>Compris :</strong> authentification contre autorisation — et surtout, que ce contrôle s'exécute dans le navigateur, donc n'offre pas de protection réelle (détail ci-dessous).</p>
+          <p>Trois options présentées à mon tuteur, avec coûts et limites de chacune : mot de passe partagé, fournisseur d'identité restreint au domaine email de l'entreprise, ou proxy SSO devant le site. La deuxième a été retenue pour son rapport entre coût, traçabilité et temps de mise en œuvre.</p>
+          <p class="learned"><strong>Compris :</strong> authentification contre autorisation — et surtout, que ce contrôle s'exécute dans le navigateur, donc n'offre pas de protection réelle (détail plus bas).</p>
         </div>
       </div>
       <div class="step">
         <span class="step-num">04</span>
         <div>
           <h3>Évolution de l'interface en Pull Request</h3>
-          <p>Une modification développée sur une branche dédiée, soumise à revue, corrigée, puis fusionnée et déployée.</p>
+          <p>Une modification de design en React et Tailwind, développée sur une branche dédiée, soumise à revue, corrigée, puis fusionnée et déployée.</p>
           <p class="learned"><strong>Compris :</strong> le cycle branche → Pull Request → revue → fusion, et l'aperçu automatique généré pour chaque demande avant de décider.</p>
         </div>
       </div>
@@ -96,16 +145,59 @@
   </section>
 
   <section class="block wide">
+    <h2>Extraits de code</h2>
+    <p>Deux fichiers représentatifs de la réalisation, tels qu'ils figurent dans le dépôt.</p>
+
+    <h3 class="sub">Le pipeline d'intégration continue</h3>
+    <p>Exécuté à chaque Pull Request et à chaque fusion sur <code>main</code>. Une seule étape en échec suffit à bloquer la fusion.</p>
+    <p class="code-caption">.github/workflows/ci.yml</p>
+    <pre class="code"><code>on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: 'npm'
+      - name: Installer les dépendances
+        run: npm ci            # versions exactes du package-lock
+      - name: Lint
+        run: npm run lint
+      - name: Tests unitaires
+        run: npm test          # ajouté après le stage
+      - name: Build
+        run: npm run build</code></pre>
+
+    <h3 class="sub">Un choix de conception dans la garde d'accès</h3>
+    <p>Le service d'identité ne répond pas en local : sans dérogation, le site serait inconsultable pendant le développement. J'ai choisi <code>NODE_ENV</code> plutôt qu'une variable personnalisée, parce que <code>next build</code> la fixe à <code>production</code> : personne ne peut la régler de travers au déploiement.</p>
+    <p class="code-caption">components/identity-gate.tsx (extrait)</p>
+    <pre class="code"><code>/**
+ * On s'appuie sur NODE_ENV plutôt que sur une variable d'environnement
+ * maison : NODE_ENV vaut « production » dès que `next build` s'exécute, et
+ * ne peut pas être mal réglé au déploiement. Une protection ne doit jamais
+ * dépendre d'un réglage manuel.
+ */
+const BYPASS_GATE = process.env.NODE_ENV === 'development';</code></pre>
+  </section>
+
+  <section class="block wide">
     <h2>Choix techniques et arbitrages</h2>
-    <p>Un jury pousse toujours sur le « pourquoi ». Pour chaque choix, ce qu'il apporte et ce qu'il coûte.</p>
+    <p>Pour chaque choix, ce qu'il apporte et ce qu'il coûte.</p>
     <table class="tradeoffs">
       <thead>
-        <tr><th>Choix</th><th>Pourquoi</th><th>Ce qu'on perd</th></tr>
+        <tr><th scope="col">Choix</th><th scope="col">Pourquoi</th><th scope="col">Ce qu'on perd</th></tr>
       </thead>
       <tbody>
         <tr>
           <td class="choice">Hébergement statique</td>
-          <td>Toutes les pages sont préconstruites au build : aucun calcul à la requête. Moins cher, plus rapide, rien à administrer.</td>
+          <td>Toutes les pages sont préconstruites au build (<code>generateStaticParams</code>) : aucun calcul à la requête. Moins cher, plus rapide, rien à administrer.</td>
           <td class="cost">Le contenu ne change pas sans un nouveau build.</td>
         </tr>
         <tr>
@@ -135,27 +227,76 @@
       <h3>La restriction d'accès n'est pas une sécurité</h3>
       <p>La vérification de l'adresse email s'exécute dans le navigateur du visiteur. Le site étant statique, le contenu part dans les fichiers envoyés au navigateur, qu'on soit connecté ou non. Désactiver JavaScript ou lire le code source suffit à tout voir.</p>
       <p class="rule">un contrôle exécuté chez le visiteur n'est jamais un contrôle</p>
-      <p>Ce que je ferais aujourd'hui : un service d'authentification placé devant le site, ou un rendu côté serveur avec vérification de session.</p>
+      <p>Ce que je ferais aujourd'hui : un filtrage <em>avant</em> que le serveur ne livre le contenu — protection par mot de passe au niveau de l'hébergeur, proxy d'authentification devant le site, ou rendu côté serveur avec vérification de session.</p>
     </div>
 
     <div class="limit">
       <h3>Le contenu est écrit en dur dans le code</h3>
-      <p>Changelogs et documentation sont des objets écrits directement dans les fichiers du projet. Ajouter une ligne demande un commit et un redéploiement — acceptable à cette échelle, bloquant dès qu'une personne non technique doit écrire.</p>
+      <p>Changelogs et documentation sont des objets TypeScript dans les fichiers du projet. Ajouter une ligne demande un commit et un redéploiement — acceptable à cette échelle, bloquant dès qu'une personne non technique doit écrire. Un format MDX ou un CMS lèverait la contrainte.</p>
     </div>
 
     <div class="limit">
       <h3>Les vérifications automatiques restaient superficielles</h3>
-      <p>Pendant le stage, l'intégration continue vérifiait la compilation et le style, pas le comportement. Des tests automatisés ont été ajoutés après coup, en travail personnel, pour consolider le projet — une suite au stage, pas une production du stage. L'un de ces tests a révélé une entrée de changelog mal classée dans les données existantes.</p>
+      <p>Pendant le stage, l'intégration continue vérifiait la compilation et le style, pas le comportement. J'ai ajouté des tests unitaires Vitest après coup, en travail personnel : unicité des identifiants, validité des dates, ordre chronologique des changelogs, complétude de l'index de recherche. L'un d'eux a immédiatement révélé une entrée de changelog mal classée dans les données existantes — une erreur que le typage ne pouvait pas voir. Prochaine étape logique : des tests de rendu des pages.</p>
     </div>
   </section>
 
-  <section class="block wide">
-    <h2>Compétences E5 mobilisées</h2>
+  <section class="block wide" aria-labelledby="competences">
+    <h2 id="competences">Compétences du référentiel mobilisées</h2>
+
+    <p class="bloc-label">Bloc 2 — Conception et développement d'applications (épreuve E5)</p>
     <table class="competencies">
-      <thead><tr><th>Compétence</th><th>Preuve</th><th>Couverture</th></tr></thead>
+      <thead><tr><th scope="col">Compétence</th><th scope="col">Preuve</th><th scope="col">Couverture</th></tr></thead>
       <tbody>
         <tr>
-          <td>Mettre à disposition un service</td>
+          <td>Intégrer en continu les versions d'une solution applicative</td>
+          <td>Pipeline GitHub Actions bloquant la fusion en cas d'échec, déploiement automatique à chaque fusion sur <code>main</code>.</td>
+          <td class="level"><span class="level-tag level-strong">Forte</span></td>
+        </tr>
+        <tr>
+          <td>Exploiter les fonctionnalités d'un environnement de développement et de tests</td>
+          <td>npm, ESLint, Vitest, Git ; aperçus de déploiement par Pull Request.</td>
+          <td class="level"><span class="level-tag level-strong">Forte</span></td>
+        </tr>
+        <tr>
+          <td>Rédiger des documentations technique et d'utilisation</td>
+          <td>README : installation, commandes, structure, choix techniques, limites connues.</td>
+          <td class="level"><span class="level-tag level-strong">Forte</span></td>
+        </tr>
+        <tr>
+          <td>Réaliser les tests nécessaires à la validation ou à la mise en production</td>
+          <td>Lint et build avant fusion pendant le stage ; tests unitaires Vitest ajoutés ensuite.</td>
+          <td class="level"><span class="level-tag level-strong">Solide</span></td>
+        </tr>
+        <tr>
+          <td>Évaluer la qualité d'une solution applicative</td>
+          <td>Analyse de la garde d'accès côté client, identification et documentation de ses limites.</td>
+          <td class="level"><span class="level-tag level-strong">Solide</span></td>
+        </tr>
+        <tr>
+          <td>Exploiter les ressources du cadre applicatif (framework)</td>
+          <td>Génération statique Next.js, variables d'environnement de build, configuration du plugin Netlify.</td>
+          <td class="level"><span class="level-tag level-partial">Partielle</span></td>
+        </tr>
+        <tr>
+          <td>Identifier, développer, utiliser ou adapter des composants logiciels</td>
+          <td>Garde d'accès, évolution d'interface React / Tailwind livrée en Pull Request.</td>
+          <td class="level"><span class="level-tag level-partial">Partielle</span></td>
+        </tr>
+        <tr>
+          <td>Participer à la conception de l'architecture d'une solution applicative</td>
+          <td>Trois options de restriction d'accès comparées et présentées au tuteur ; choix de l'hébergement statique.</td>
+          <td class="level"><span class="level-tag level-partial">Partielle</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="bloc-label">Bloc 1 — Support et mise à disposition de services informatiques (épreuve E4)</p>
+    <table class="competencies">
+      <thead><tr><th scope="col">Compétence</th><th scope="col">Preuve</th><th scope="col">Couverture</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Mettre à disposition des utilisateurs un service informatique</td>
           <td>Service passé d'un poste de développeur à une adresse accessible à l'équipe, avec vérifications avant mise en ligne et documentation.</td>
           <td class="level"><span class="level-tag level-strong">Forte</span></td>
         </tr>
@@ -174,25 +315,21 @@
           <td>Mise en place des habilitations d'accès, vérification des conditions de continuité du service.</td>
           <td class="level"><span class="level-tag level-partial">Partielle</span></td>
         </tr>
-        <tr>
-          <td>Répondre aux incidents et aux demandes d'assistance</td>
-          <td>Aucune prise en charge de demande utilisateur pendant ce stage.</td>
-          <td class="level"><span class="level-tag level-none">Non couverte</span></td>
-        </tr>
       </tbody>
     </table>
+    <p class="fiche-note">Vue d'ensemble des deux réalisations : <a href="competences.html">tableau de synthèse</a>.</p>
   </section>
 
-  <nav class="case-nav shell">
+  <nav class="case-nav shell" aria-label="Navigation entre réalisations">
     <a href="index.html">← Retour au portfolio</a>
-    <a href="footbar.html">Projet suivant : FOOTBAR →</a>
+    <a href="footbar.html">Réalisation suivante : FOOTBAR →</a>
   </nav>
 </main>
 
 <footer class="site">
   <div class="shell">
     <span>Oskar Zurek — BTS SIO, option SLAM</span>
-    <span>Portfolio E5 — CNED</span>
+    <span>Portfolio — épreuves E4 / E5 · CNED</span>
   </div>
 </footer>
 
