@@ -3,8 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Oskar Zurek — BTS SIO SLAM</title>
-<meta name="description" content="Portfolio de stages — BTS SIO option SLAM. Mise en production d'un site interne (Maxesport) et recalage de signaux pour l'analyse sportive (FOOTBAR).">
+<title>Oskar Zurek — Portfolio BTS SIO SLAM</title>
+<meta name="description" content="Portfolio d'Oskar Zurek, étudiant en BTS SIO option SLAM (CNED). Deux réalisations professionnelles : industrialisation d'un site Next.js (Maxesport) et outil Python de synchronisation de signaux (FOOTBAR).">
+<meta name="author" content="Oskar Zurek">
+<meta property="og:title" content="Oskar Zurek — Portfolio BTS SIO SLAM">
+<meta property="og:description" content="Deux réalisations professionnelles en développement d'applications : CI/CD d'un site Next.js et outil Python d'analyse de signaux.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23171a1e'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23f7f7f4' text-anchor='middle'%3EOZ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -12,25 +17,32 @@
 </head>
 <body>
 
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
 <header class="site">
   <div class="shell">
-    <a class="site-name" href="index.html">Oskar Zurek</a>
-    <nav class="site-nav">
+    <a class="site-name" href="index.html" aria-current="page">Oskar Zurek</a>
+    <nav class="site-nav" aria-label="Navigation principale">
       <a href="maxesport.html">Maxesport</a>
       <a href="footbar.html">FOOTBAR</a>
+      <a href="competences.html">Compétences</a>
       <a href="https://github.com/o-zurek" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="contenu">
   <section class="hero shell">
-    <p class="kicker">BTS SIO — option SLAM</p>
-    <h1>Un service mis en ligne. Un signal remis sur le même axe.</h1>
-    <p class="lede">Deux stages, deux problèmes différents : rendre accessible un outil interne qui ne tournait que sur un poste de développeur, puis recaler deux mesures de vitesse qui ne partagent pas la même horloge.</p>
-    <p class="schools">Candidat en école d'ingénieur à la rentrée prochaine — <strong>Polytech Paris-Saclay</strong>, <strong>EFREI</strong>, <strong>ISEP</strong>.</p>
+    <p class="kicker">BTS SIO · option SLAM · CNED · session 2027</p>
+    <h1 class="identity">Oskar Zurek</h1>
+    <p class="subtitle">Étudiant en BTS Services informatiques aux organisations, option Solutions logicielles et applications métiers.</p>
+    <p class="lede">Deux stages, deux problèmes différents : amener un site interne d'un poste de développeur jusqu'à un service en ligne, testé et déployé automatiquement — puis écrire un outil Python qui recale deux mesures de vitesse ne partageant pas la même horloge.</p>
+    <div class="cta-row">
+      <a class="btn primary" href="#realisations">Voir les réalisations</a>
+      <a class="btn" href="competences.html">Tableau de synthèse des compétences</a>
+    </div>
 
-    <div class="schema">
+    <div class="schema" aria-hidden="true">
       <div class="schema-row">
         <span class="schema-label">web — Maxesport</span>
         <span class="node">poste dev</span><span class="edge"></span>
@@ -52,17 +64,25 @@
     </div>
   </section>
 
-  <section class="cases shell">
+  <div class="section-head shell" id="realisations">
+    <h2>Réalisations professionnelles</h2>
+    <p>Chaque dossier détaille le besoin, la démarche, les choix techniques, les résultats, les limites et les compétences du référentiel mobilisées.</p>
+  </div>
+
+  <section class="cases shell" aria-label="Réalisations professionnelles">
     <article class="case theme-blue">
       <span class="num">01</span>
       <div>
-        <p class="role">1re année · 5 semaines</p>
-        <h2><a href="maxesport.html">Maxesport — mise en production d'un site interne</a></h2>
-        <p class="summary">Le code applicatif existait déjà, développé par un salarié. Ma mission : le faire passer de « ça tourne sur un poste de développeur » à « c'est en ligne, protégé, déployé automatiquement, sur un nom de domaine ».</p>
+        <p class="role">Stage 1re année · 5 semaines · Maxesport</p>
+        <h3 class="case-title"><a href="maxesport.html">Industrialiser la mise en production d'un site interne Next.js</a></h3>
+        <p class="summary">Un site de documentation et de changelogs ne tournait que sur le poste d'un développeur. Je l'ai versionné, protégé, déployé automatiquement sur un sous-domaine en HTTPS, et placé derrière une chaîne d'intégration continue qui bloque toute fusion défaillante.</p>
+        <ul class="tags" aria-label="Technologies">
+          <li>Next.js</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>GitHub Actions</li><li>Netlify</li><li>Vitest</li><li>DNS</li>
+        </ul>
         <div class="stat-row">
-          <div class="stat"><span class="value">6</span><span class="label">chantiers menés</span></div>
-          <div class="stat"><span class="value">0</span><span class="label">ligne de code produit — pas l'objectif</span></div>
-          <div class="stat"><span class="value">1</span><span class="label">limite de sécurité assumée</span></div>
+          <div class="stat"><span class="value">6</span><span class="label">chantiers menés, du dépôt au DNS</span></div>
+          <div class="stat"><span class="value">CI + CD</span><span class="label">vérification puis publication automatiques</span></div>
+          <div class="stat"><span class="value">1</span><span class="label">limite de sécurité identifiée et documentée</span></div>
         </div>
         <a class="read-more" href="maxesport.html">Lire le dossier complet</a>
       </div>
@@ -71,12 +91,15 @@
     <article class="case theme-green">
       <span class="num">02</span>
       <div>
-        <p class="role">2e année · 5 semaines</p>
-        <h2><a href="footbar.html">FOOTBAR — recaler deux mesures de vitesse</a></h2>
-        <p class="summary">Un capteur porté et une reconstruction par vision par ordinateur mesurent la vitesse d'un joueur, mais sur deux horloges différentes. Un outil Python recherche automatiquement le décalage entre les deux signaux.</p>
+        <p class="role">Stage 2e année · 5 semaines · FOOTBAR</p>
+        <h3 class="case-title"><a href="footbar.html">Synchroniser automatiquement deux mesures de vitesse</a></h3>
+        <p class="summary">Un capteur porté et une reconstruction par vision par ordinateur mesurent la vitesse d'un joueur sur deux horloges différentes. J'ai développé un outil Python qui recherche le décalage entre les deux signaux par corrélation, puis vérifié chaque résultat avant de le retenir.</p>
+        <ul class="tags" aria-label="Technologies">
+          <li>Python</li><li>pandas</li><li>NumPy</li><li>matplotlib</li><li>Git</li><li>Annotation de données</li>
+        </ul>
         <div class="stat-row">
           <div class="stat"><span class="value">50 Hz / 5 Hz</span><span class="label">fréquences à concilier</span></div>
-          <div class="stat"><span class="value">2 / 10</span><span class="label">tracklets effectivement recalés</span></div>
+          <div class="stat"><span class="value">≈ 477 000</span><span class="label">mesures capteur traitées</span></div>
           <div class="stat"><span class="value">0,58</span><span class="label">meilleur score, écarté après vérification</span></div>
         </div>
         <a class="read-more" href="footbar.html">Lire le dossier complet</a>
@@ -84,27 +107,57 @@
     </article>
   </section>
 
+  <section class="skills shell" aria-labelledby="titre-competences">
+    <div class="section-head">
+      <h2 id="titre-competences">Compétences techniques</h2>
+      <p>Uniquement les outils réellement mis en œuvre dans les réalisations présentées ici.</p>
+    </div>
+    <div class="skill-grid">
+      <div class="skill-group">
+        <h3>Langages</h3>
+        <ul class="tags"><li>Python</li><li>TypeScript</li><li>JavaScript</li><li>HTML / CSS</li><li>YAML</li></ul>
+      </div>
+      <div class="skill-group">
+        <h3>Frameworks et bibliothèques</h3>
+        <ul class="tags"><li>Next.js</li><li>React</li><li>Tailwind CSS</li><li>pandas</li><li>NumPy</li><li>matplotlib</li></ul>
+      </div>
+      <div class="skill-group">
+        <h3>Outils et qualité</h3>
+        <ul class="tags"><li>Git</li><li>GitHub</li><li>Pull Requests</li><li>GitHub Actions</li><li>ESLint</li><li>Vitest</li></ul>
+      </div>
+      <div class="skill-group">
+        <h3>Mise en production</h3>
+        <ul class="tags"><li>Intégration continue</li><li>Déploiement continu</li><li>Netlify</li><li>DNS / CNAME</li><li>HTTPS</li></ul>
+      </div>
+    </div>
+    <p class="footnote">Le détail par compétence du référentiel BTS SIO est dans le <a href="competences.html">tableau de synthèse</a>.</p>
+  </section>
+
   <section class="parcours shell">
     <h2>Parcours</h2>
     <div class="timeline">
       <div class="tl-item">
+        <span class="tl-date">2025 → 2027</span>
+        <div class="tl-body"><strong>BTS SIO, option SLAM — CNED</strong><span>Formation à distance : développement d'applications, bases de données, cybersécurité, support et mise à disposition de services.</span></div>
+      </div>
+      <div class="tl-item">
         <span class="tl-date">1re année</span>
-        <div class="tl-body"><strong>Stage chez Maxesport</strong><span>Versionnement, déploiement continu, restriction d'accès, intégration continue, nom de domaine.</span></div>
+        <div class="tl-body"><strong>Stage chez Maxesport — 5 semaines</strong><span>Versionnement, déploiement continu, restriction d'accès, intégration continue, nom de domaine.</span></div>
       </div>
       <div class="tl-item">
-        <span class="tl-date">2e année</span>
-        <div class="tl-body"><strong>Stage chez FOOTBAR</strong><span>Annotation de données sportives, supervision d'algorithmes de vision, outil Python de synchronisation de signaux.</span></div>
+        <span class="tl-date">Oct. → nov. 2026</span>
+        <div class="tl-body"><strong>Stage chez FOOTBAR — 5 semaines</strong><span>Annotation de données sportives, supervision d'algorithmes de vision, outil Python de synchronisation de signaux.</span></div>
       </div>
       <div class="tl-item">
-        <span class="tl-date">À suivre</span>
-        <div class="tl-body"><strong>Projets de formation</strong><span>D'autres projets réalisés pendant le BTS viendront compléter ce portfolio.</span></div>
+        <span class="tl-date">Rentrée 2027</span>
+        <div class="tl-body"><strong>Projet : école d'ingénieur en informatique</strong><span>Vœux : Polytech Paris-Saclay, EFREI, ISEP.</span></div>
       </div>
     </div>
   </section>
 
   <section class="contact shell">
     <h2>Me contacter</h2>
-    <p>Le code de chaque projet est disponible sur demande — les dépôts restent privés car ils contiennent de la documentation interne aux entreprises d'accueil.</p>
+    <p>Les dépôts des deux stages sont privés, car ils contiennent de la documentation et des données internes aux entreprises d'accueil. Le code est présenté en démonstration et accessible en lecture sur demande.</p>
     <div class="contact-links">
       <a href="https://github.com/o-zurek" target="_blank" rel="noopener">github.com/o-zurek</a>
       <a href="mailto:zurekoskar@yahoo.com">zurekoskar@yahoo.com</a>
@@ -115,7 +168,7 @@
 <footer class="site">
   <div class="shell">
     <span>Oskar Zurek — BTS SIO, option SLAM</span>
-    <span>Portfolio E5 — CNED</span>
+    <span>Portfolio — épreuves E4 / E5 · CNED</span>
   </div>
 </footer>
 

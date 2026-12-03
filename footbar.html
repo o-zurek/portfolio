@@ -3,8 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FOOTBAR — recalage de signaux · Oskar Zurek</title>
-<meta name="description" content="Stage 2e année BTS SIO SLAM chez FOOTBAR : annotation de données sportives et outil Python de synchronisation de signaux capteur / vision par ordinateur.">
+<title>FOOTBAR — synchronisation de signaux en Python · Oskar Zurek</title>
+<meta name="description" content="Réalisation professionnelle — stage 2e année BTS SIO SLAM chez FOOTBAR : alimentation d'une base de données par annotation et outil Python de synchronisation de signaux capteur / vision par ordinateur.">
+<meta name="author" content="Oskar Zurek">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='8' fill='%23171a1e'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23f7f7f4' text-anchor='middle'%3EOZ%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -12,32 +14,80 @@
 </head>
 <body class="theme-green">
 
+<a class="skip-link" href="#contenu">Aller au contenu</a>
+
 <header class="site">
   <div class="shell">
     <a class="site-name" href="index.html">Oskar Zurek</a>
-    <nav class="site-nav">
+    <nav class="site-nav" aria-label="Navigation principale">
       <a href="maxesport.html">Maxesport</a>
       <a href="footbar.html" aria-current="page">FOOTBAR</a>
+      <a href="competences.html">Compétences</a>
       <a href="https://github.com/o-zurek" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </div>
 </header>
 
-<main>
+<main id="contenu">
   <section class="case-hero shell">
-    <p class="eyebrow">Stage 2e année · 5 semaines · FOOTBAR</p>
+    <p class="eyebrow">Réalisation 02 · Stage 2e année · 5 semaines · FOOTBAR</p>
     <h1>Recaler deux mesures de vitesse qui ne partagent pas la même horloge</h1>
     <p class="role-line">FOOTBAR mesure la performance de joueurs de football par deux moyens indépendants : un capteur à accéléromètre, déjà en production, et une reconstruction par vision par ordinateur, en recherche et développement.</p>
     <div class="meta-row">
       <span><strong>Période</strong>26/10 → 28/11/2026</span>
       <span><strong>Mon rôle</strong>Annotation, supervision, outil Python</span>
-      <span><strong>Dépôt</strong>o-zurek/synchronisation-signaux-footbar</span>
+      <span><strong>Stack</strong>Python · pandas · NumPy · matplotlib</span>
     </div>
   </section>
 
+  <section class="block wide" aria-labelledby="fiche">
+    <h2 id="fiche">Fiche descriptive de la réalisation</h2>
+    <dl class="fiche">
+      <dt>Intitulé</dt>
+      <dd>Outil Python de synchronisation temporelle de deux signaux de vitesse (capteur / vision par ordinateur)</dd>
+
+      <dt>Organisation</dt>
+      <dd>FOOTBAR — startup qui commercialise un capteur de performance pour footballeurs</dd>
+
+      <dt>Besoin exprimé</dt>
+      <dd>Recaler sur un même axe temporel la vitesse mesurée par le capteur et celle reconstruite par la vision, afin de pouvoir contrôler la qualité de la seconde à partir de la première.</dd>
+
+      <dt>Ressources fournies</dt>
+      <dd>
+        <ul>
+          <li>Signal capteur : CSV à 50 Hz, environ 477 000 lignes (≈ 2 h 40 de match)</li>
+          <li>Dix tracklets issus de la vision : CSV à 5 Hz, quelques centaines de lignes chacun</li>
+          <li>Énoncé fixant la plage de recherche des décalages à 1–10 s</li>
+        </ul>
+      </dd>
+
+      <dt>Environnement technique</dt>
+      <dd>
+        <ul class="tags">
+          <li>Python 3</li><li>pandas</li><li>NumPy</li><li>matplotlib</li><li>Git / GitHub</li><li>Plateforme d'annotation interne</li>
+        </ul>
+      </dd>
+
+      <dt>Mes productions</dt>
+      <dd>
+        <ul>
+          <li><code>main.py</code> — visualisation des signaux avant et après correction, avec zoom réglable</li>
+          <li><code>alignement.py</code> — recherche automatique du décalage par corrélation</li>
+          <li>Tableau des résultats commentés, tracklet par tracklet</li>
+          <li>README technique : contexte, données, méthode, résultats, limites, pistes</li>
+          <li>Ancrages manuels et validation des pseudo-annotations sur la plateforme de l'entreprise</li>
+        </ul>
+      </dd>
+
+      <dt>Accès aux productions</dt>
+      <dd>Dépôt privé <code>o-zurek/synchronisation-signaux-footbar</code>. Les fichiers de données, internes à l'entreprise, sont exclus du dépôt par le <code>.gitignore</code>. Démonstration le jour de l'épreuve, accès en lecture sur demande.</dd>
+    </dl>
+  </section>
+
   <section class="block">
-    <p>L'objectif du stage était d'enrichir la base de données sur deux cas d'usage : les capteurs (déjà en production) et la vision par ordinateur (recherche et développement). Le fil conducteur : le passage de l'annotation manuelle à la supervision de traitements automatisés, au fur et à mesure que les algorithmes de l'entreprise gagnaient en fiabilité.</p>
-    <p>L'encadrant a conçu les algorithmes de vision. J'ai produit les données qui les alimentent — les ancrages manuels — et contrôlé leurs résultats avant qu'ils ne partent en base.</p>
+    <h2>Contexte du stage</h2>
+    <p>L'objectif du stage était d'enrichir la base de données de l'entreprise sur deux cas d'usage : les capteurs (déjà en production) et la vision par ordinateur (recherche et développement). Le fil conducteur : le passage de l'annotation manuelle à la supervision de traitements automatisés, au fur et à mesure que les algorithmes de l'entreprise gagnaient en fiabilité.</p>
+    <p>Mon encadrant a conçu les algorithmes de vision. J'ai produit les données qui les alimentent — les ancrages manuels — et contrôlé leurs résultats avant qu'ils ne partent en base. En parallèle, j'ai développé l'outil de synchronisation présenté plus bas.</p>
   </section>
 
   <section class="block wide">
@@ -75,44 +125,54 @@
   </section>
 
   <section class="block wide">
-    <h2>Le projet Python — synchronisation des signaux</h2>
+    <h2>L'outil Python — synchronisation des signaux</h2>
     <p>C'est la partie qui mobilise le plus directement l'option SLAM : le reste du stage porte sur la donnée, celle-ci porte sur le code.</p>
 
-    <h3 style="font-family: var(--font-display); font-size: 1.1rem; margin: 2rem 0 1rem;">Le besoin</h3>
+    <h3 class="sub">Le besoin et ses difficultés</h3>
     <p>Les deux chaînes de mesure n'ont pas la même horloge. Pour contrôler la qualité de la vision en la comparant au capteur, il faut d'abord recaler les deux signaux sur un même axe temporel.</p>
 
     <table class="tradeoffs">
-      <thead><tr><th>Difficulté</th><th>Conséquence</th><th>Traitement retenu</th></tr></thead>
+      <thead><tr><th scope="col">Difficulté</th><th scope="col">Conséquence</th><th scope="col">Traitement retenu</th></tr></thead>
       <tbody>
-        <tr><td class="choice">Fréquences différentes</td><td>50 Hz contre 5 Hz — pas de points aux mêmes instants</td><td class="cost">Interpolation linéaire avec <code>numpy.interp</code></td></tr>
-        <tr><td class="choice">Plages inégales</td><td>Un tracklet couvre quelques dizaines de secondes sur un match de 2 h 40</td><td class="cost">Filtrage sur la plage couverte par le capteur</td></tr>
-        <tr><td class="choice">Valeurs manquantes</td><td>Calcul impossible sur certaines lignes</td><td class="cost">Exclusion via <code>numpy.isfinite</code></td></tr>
+        <tr><td class="choice">Fréquences différentes</td><td>50 Hz contre 5 Hz — pas de points aux mêmes instants</td><td class="cost">Interpolation linéaire du capteur aux instants du tracklet (<code>numpy.interp</code>), sans sous-échantillonner le capteur</td></tr>
+        <tr><td class="choice">Plages inégales</td><td>Un tracklet couvre quelques dizaines de secondes sur un match de 2 h 40</td><td class="cost">Filtrage sur la plage couverte par le capteur ; décalage ignoré s'il laisse moins de 20 points communs</td></tr>
+        <tr><td class="choice">Valeurs manquantes</td><td>Calcul impossible sur certaines lignes</td><td class="cost">Exclusion préalable via <code>numpy.isfinite</code></td></tr>
       </tbody>
     </table>
 
-    <h3 style="font-family: var(--font-display); font-size: 1.1rem; margin: 2rem 0 1rem;">La méthode automatique</h3>
+    <h3 class="sub">Démarche</h3>
+    <ol>
+      <li>Chargement du signal capteur avec pandas et contrôle de ses dimensions.</li>
+      <li>Tracé de la vitesse du joueur, puis des dix tracklets, avec matplotlib.</li>
+      <li>Superposition sur un axe commun, qui rend les décalages visibles.</li>
+      <li>Estimation visuelle d'un décalage par tracklet, correction, vérification.</li>
+      <li>Recherche automatique par corrélation, comparée à l'estimation visuelle.</li>
+    </ol>
+
+    <h3 class="sub">La méthode automatique</h3>
     <p>Le script <code>alignement.py</code> teste tous les décalages entre 1 et 10 secondes, dans les deux sens, par pas de 0,05 s, et retient celui qui maximise la corrélation de Pearson entre les deux signaux.</p>
     <p><strong>Convention de signe :</strong> le temps corrigé vaut <code>temps_original - décalage</code>. Un décalage positif signifie que le tracklet est en retard sur le capteur.</p>
 
+    <p class="code-caption">alignement.py (extrait)</p>
     <pre class="code"><code>candidats = np.concatenate([np.arange(-10, -0.95, 0.05), np.arange(1, 10.05, 0.05)])
 
 for i in range(1, 11):
     t_tr, v_tr = charger_tracklet(i)
-    valide = np.isfinite(t_tr) & np.isfinite(v_tr)
+    valide = np.isfinite(t_tr) &amp; np.isfinite(v_tr)
     t_tr, v_tr = t_tr[valide], v_tr[valide]
 
     for s in candidats:
         t_corr = t_tr - s
-        ok = (t_corr >= t_joueur[0]) & (t_corr <= t_joueur[-1])
-        if ok.sum() < 20:
+        ok = (t_corr &gt;= t_joueur[0]) &amp; (t_corr &lt;= t_joueur[-1])
+        if ok.sum() &lt; 20:
             continue
         v_interp = np.interp(t_corr[ok], t_joueur, v_joueur)
         score = np.corrcoef(v_tr[ok], v_interp)[0, 1]
         # on retient le décalage qui maximise la corrélation</code></pre>
 
-    <h3 style="font-family: var(--font-display); font-size: 1.1rem; margin: 2rem 0 1rem;">Résultats</h3>
+    <h3 class="sub">Résultats</h3>
     <table class="results">
-      <thead><tr><th>Tracklet</th><th>Décalage</th><th>Corrélation</th><th class="note">Conclusion</th></tr></thead>
+      <thead><tr><th scope="col">Tracklet</th><th scope="col">Décalage</th><th scope="col">Corrélation</th><th scope="col" class="note">Conclusion</th></tr></thead>
       <tbody>
         <tr><td>01</td><td>—</td><td>—</td><td class="note">Non calculable dans la plage testée</td></tr>
         <tr><td>02</td><td>—</td><td>—</td><td class="note">Non calculable dans la plage testée</td></tr>
@@ -126,7 +186,7 @@ for i in range(1, 11):
         <tr><td>10</td><td>−2,75 s</td><td>0,02</td><td class="note">Corrélation nulle : écarté</td></tr>
       </tbody>
     </table>
-    <p>Le tracklet 09 obtenait le meilleur score de toute la série. Mais le zoom sur la zone corrigée a montré que son pic de vitesse tombait sur une phase où le joueur était presque à l'arrêt : le décalage a été retiré.</p>
+    <p>Deux décalages seulement ont été retenus, pour les tracklets 05 et 08. Le tracklet 09 obtenait le meilleur score de toute la série, mais le zoom sur la zone corrigée a montré que son pic de vitesse tombait sur une phase où le joueur était presque à l'arrêt : le décalage a été retiré.</p>
     <p class="quote-opening">un score global élevé ne garantit pas un alignement local correct</p>
   </section>
 
@@ -144,12 +204,65 @@ for i in range(1, 11):
       <h3>Aucun seuil statistique n'a été établi</h3>
       <p>Les résultats sont triés par comparaison entre eux, ce qui reste arbitraire — et les scores affichés à deux décimales sont plus précis que le pas de recherche (0,05 s) ne le justifie.</p>
     </div>
+    <div class="limit">
+      <h3>Pistes d'amélioration</h3>
+      <ul>
+        <li>Élargir la plage de recherche et vérifier si les tracklets sans résultat s'alignent au-delà.</li>
+        <li>Corréler les signaux après normalisation, ou sur leur enveloppe, pour réduire l'effet du bruit.</li>
+        <li>Affiner le décalage par interpolation autour du maximum de corrélation.</li>
+        <li>Établir un seuil de corrélation à partir de cas dont l'alignement est connu.</li>
+      </ul>
+    </div>
   </section>
 
-  <section class="block wide">
-    <h2>Compétences du référentiel</h2>
+  <section class="block wide" aria-labelledby="competences">
+    <h2 id="competences">Compétences du référentiel mobilisées</h2>
+
+    <p class="bloc-label">Bloc 2 — Conception et développement d'applications (épreuve E5)</p>
     <table class="competencies">
-      <thead><tr><th>Compétence</th><th>Preuve</th><th>Couverture</th></tr></thead>
+      <thead><tr><th scope="col">Compétence</th><th scope="col">Preuve</th><th scope="col">Couverture</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Analyser un besoin exprimé et son contexte</td>
+          <td>Identification des trois difficultés (fréquences, plages, valeurs manquantes) et du traitement adapté à chacune.</td>
+          <td class="level"><span class="level-tag level-strong">Forte</span></td>
+        </tr>
+        <tr>
+          <td>Identifier, développer, utiliser ou adapter des composants logiciels</td>
+          <td>Deux scripts Python s'appuyant sur pandas, NumPy et matplotlib.</td>
+          <td class="level"><span class="level-tag level-strong">Forte</span></td>
+        </tr>
+        <tr>
+          <td>Rédiger des documentations technique et d'utilisation</td>
+          <td>README complet : installation, utilisation, méthode, résultats, limites.</td>
+          <td class="level"><span class="level-tag level-strong">Forte</span></td>
+        </tr>
+        <tr>
+          <td>Évaluer la qualité d'une solution applicative</td>
+          <td>Résultats confrontés à une vérification visuelle, rejet du tracklet 09, limites et pistes documentées.</td>
+          <td class="level"><span class="level-tag level-strong">Solide</span></td>
+        </tr>
+        <tr>
+          <td>Modéliser une solution applicative</td>
+          <td>Algorithme de recherche exhaustive du décalage, convention de signe explicitée.</td>
+          <td class="level"><span class="level-tag level-partial">Partielle</span></td>
+        </tr>
+        <tr>
+          <td>Réaliser les tests nécessaires à la validation</td>
+          <td>Validation manuelle des résultats ; pas encore de tests automatisés.</td>
+          <td class="level"><span class="level-tag level-partial">Partielle</span></td>
+        </tr>
+        <tr>
+          <td>Gérer les données</td>
+          <td>Exploitation de fichiers volumineux avec pandas, nettoyage des valeurs manquantes ; alimentation et validation de la base de données de l'entreprise via la plateforme d'annotation.</td>
+          <td class="level"><span class="level-tag level-partial">Partielle</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="bloc-label">Bloc 1 — Support et mise à disposition de services informatiques (épreuve E4)</p>
+    <table class="competencies">
+      <thead><tr><th scope="col">Compétence</th><th scope="col">Preuve</th><th scope="col">Couverture</th></tr></thead>
       <tbody>
         <tr>
           <td>Travailler en mode projet</td>
@@ -162,7 +275,7 @@ for i in range(1, 11):
           <td class="level"><span class="level-tag level-strong">Solide</span></td>
         </tr>
         <tr>
-          <td>Mettre à disposition un service informatique</td>
+          <td>Mettre à disposition des utilisateurs un service informatique</td>
           <td>Tests de qualité des tracklets, validation avant mise en base, rejet du tracklet 09 après contrôle.</td>
           <td class="level"><span class="level-tag level-partial">Partielle</span></td>
         </tr>
@@ -171,25 +284,21 @@ for i in range(1, 11):
           <td>Suivi des matchs filmés et de leur statut de traitement.</td>
           <td class="level"><span class="level-tag level-partial">Partielle</span></td>
         </tr>
-        <tr>
-          <td>Développer la présence en ligne</td>
-          <td>Non concernée par ce stage.</td>
-          <td class="level"><span class="level-tag level-none">Non couverte</span></td>
-        </tr>
       </tbody>
     </table>
+    <p class="fiche-note">Vue d'ensemble des deux réalisations : <a href="competences.html">tableau de synthèse</a>.</p>
   </section>
 
-  <nav class="case-nav shell">
-    <a href="maxesport.html">← Projet précédent : Maxesport</a>
-    <a href="index.html">Retour au portfolio →</a>
+  <nav class="case-nav shell" aria-label="Navigation entre réalisations">
+    <a href="maxesport.html">← Réalisation précédente : Maxesport</a>
+    <a href="competences.html">Tableau de synthèse →</a>
   </nav>
 </main>
 
 <footer class="site">
   <div class="shell">
     <span>Oskar Zurek — BTS SIO, option SLAM</span>
-    <span>Portfolio E5 — CNED</span>
+    <span>Portfolio — épreuves E4 / E5 · CNED</span>
   </div>
 </footer>
 
