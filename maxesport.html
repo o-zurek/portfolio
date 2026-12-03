@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maxesport — mise en production d'un site interne · Oskar Zurek</title>
+<meta name="description" content="Stage 1re année BTS SIO SLAM chez Maxesport : versionnement, déploiement continu, restriction d'accès, intégration continue, nom de domaine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="theme-blue">
+
+<header class="site">
+  <div class="shell">
+    <a class="site-name" href="index.html">Oskar Zurek</a>
+    <nav class="site-nav">
+      <a href="maxesport.html" aria-current="page">Maxesport</a>
+      <a href="footbar.html">FOOTBAR</a>
+      <a href="https://github.com/o-zurek" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="case-hero shell">
+    <p class="eyebrow">Stage 1re année · 5 semaines · Maxesport</p>
+    <h1>Mettre en production un site qui n'existait que sur un poste de développeur</h1>
+    <p class="role-line">Maxesport migrait sa boutique en ligne de WooCommerce vers Shopify. La documentation technique et les notes de version circulaient par messages et fichiers partagés — personne ne savait quelle version était en production.</p>
+    <div class="meta-row">
+      <span><strong>Contexte</strong>Migration WooCommerce → Shopify</span>
+      <span><strong>Mon rôle</strong>Mise en service, pas le développement</span>
+      <span><strong>Dépôt</strong>Privé — documentation interne</span>
+    </div>
+  </section>
+
+  <section class="block">
+    <p class="quote-opening">« J'ai pris un site qui n'existait que sur un poste de développeur et je l'ai amené jusqu'à un nom de domaine accessible à l'équipe, avec un déploiement automatique et des vérifications exécutées avant chaque mise en ligne. »</p>
+    <p>Un site interne en Next.js centralisait déjà les changelogs et la documentation des applications de l'entreprise. Il tournait sur la machine d'un développeur, nulle part ailleurs. Le code applicatif n'était pas le mien : ma mission portait sur tout ce qui sépare un code qui fonctionne d'un service réellement utilisable.</p>
+  </section>
+
+  <section class="block wide">
+    <h2>Six chantiers, dans l'ordre</h2>
+    <p>Chaque étape rendait la suivante possible — du poste de développement jusqu'au navigateur du visiteur.</p>
+    <div class="sequence">
+      <div class="step">
+        <span class="step-num">01</span>
+        <div>
+          <h3>Mise sous gestion de version</h3>
+          <p>Dépôt distant privé, branche principale protégée : impossible d'y écrire directement, tout passe par une demande de fusion validée.</p>
+          <p class="learned"><strong>Compris :</strong> la différence entre Git (l'historique, en local) et la plateforme d'hébergement (le service qui héberge le dépôt partagé et ajoute la collaboration).</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">02</span>
+        <div>
+          <h3>Hébergement et déploiement continu</h3>
+          <p>L'hébergeur se branche sur le dépôt. À chaque fusion sur la branche principale, il relance le build et publie, sans intervention humaine.</p>
+          <p class="learned"><strong>Compris :</strong> ce qu'est un build — transformer le code source en fichiers prêts à être servis — et pourquoi on ne sert jamais les fichiers du dépôt directement.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">03</span>
+        <div>
+          <h3>Restriction de l'accès</h3>
+          <p>Trois options présentées à mon tuteur, avec coûts et limites de chacune. La solution retenue vérifie que l'adresse de messagerie de la personne connectée appartient au domaine de l'organisation.</p>
+          <p class="learned"><strong>Compris :</strong> authentification contre autorisation — et surtout, que ce contrôle s'exécute dans le navigateur, donc n'offre pas de protection réelle (détail ci-dessous).</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">04</span>
+        <div>
+          <h3>Évolution de l'interface en Pull Request</h3>
+          <p>Une modification développée sur une branche dédiée, soumise à revue, corrigée, puis fusionnée et déployée.</p>
+          <p class="learned"><strong>Compris :</strong> le cycle branche → Pull Request → revue → fusion, et l'aperçu automatique généré pour chaque demande avant de décider.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">05</span>
+        <div>
+          <h3>Chaîne d'intégration continue</h3>
+          <p>À chaque Pull Request : installation des dépendances, analyse statique du code, compilation. Si l'une échoue, la fusion est bloquée.</p>
+          <p class="learned"><strong>Compris :</strong> l'intégration continue vérifie que le code tient debout ; le déploiement continu publie ce qui est validé. Ce sont deux automatismes distincts.</p>
+        </div>
+      </div>
+      <div class="step">
+        <span class="step-num">06</span>
+        <div>
+          <h3>Sous-domaine et certificat</h3>
+          <p>Un enregistrement DNS de type CNAME pointe le sous-domaine vers l'hébergeur, qui provisionne un certificat et force la redirection vers HTTPS.</p>
+          <p class="learned"><strong>Compris :</strong> la résolution d'un nom de domaine, CNAME (alias) contre enregistrement A (adresse IP), et le délai de propagation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block wide">
+    <h2>Choix techniques et arbitrages</h2>
+    <p>Un jury pousse toujours sur le « pourquoi ». Pour chaque choix, ce qu'il apporte et ce qu'il coûte.</p>
+    <table class="tradeoffs">
+      <thead>
+        <tr><th>Choix</th><th>Pourquoi</th><th>Ce qu'on perd</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="choice">Hébergement statique</td>
+          <td>Toutes les pages sont préconstruites au build : aucun calcul à la requête. Moins cher, plus rapide, rien à administrer.</td>
+          <td class="cost">Le contenu ne change pas sans un nouveau build.</td>
+        </tr>
+        <tr>
+          <td class="choice">Branche principale protégée</td>
+          <td>Personne ne publie en production sans qu'un deuxième regard soit passé.</td>
+          <td class="cost">Un peu de lenteur sur les corrections urgentes.</td>
+        </tr>
+        <tr>
+          <td class="choice">Accès par domaine email</td>
+          <td>Un compte par personne : on sait qui accède, on révoque individuellement, coût nul.</td>
+          <td class="cost">Le contrôle s'exécute côté navigateur — protection illusoire.</td>
+        </tr>
+        <tr>
+          <td class="choice">Intégration continue systématique</td>
+          <td>Une erreur est détectée avant la fusion, pas après la mise en production.</td>
+          <td class="cost">Quelques minutes d'attente à chaque Pull Request.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="block limits">
+    <h2>Les limites, assumées</h2>
+    <p>Un projet dont on ne connaît pas les faiblesses n'est pas un projet maîtrisé.</p>
+
+    <div class="limit">
+      <h3>La restriction d'accès n'est pas une sécurité</h3>
+      <p>La vérification de l'adresse email s'exécute dans le navigateur du visiteur. Le site étant statique, le contenu part dans les fichiers envoyés au navigateur, qu'on soit connecté ou non. Désactiver JavaScript ou lire le code source suffit à tout voir.</p>
+      <p class="rule">un contrôle exécuté chez le visiteur n'est jamais un contrôle</p>
+      <p>Ce que je ferais aujourd'hui : un service d'authentification placé devant le site, ou un rendu côté serveur avec vérification de session.</p>
+    </div>
+
+    <div class="limit">
+      <h3>Le contenu est écrit en dur dans le code</h3>
+      <p>Changelogs et documentation sont des objets écrits directement dans les fichiers du projet. Ajouter une ligne demande un commit et un redéploiement — acceptable à cette échelle, bloquant dès qu'une personne non technique doit écrire.</p>
+    </div>
+
+    <div class="limit">
+      <h3>Les vérifications automatiques restaient superficielles</h3>
+      <p>Pendant le stage, l'intégration continue vérifiait la compilation et le style, pas le comportement. Des tests automatisés ont été ajoutés après coup, en travail personnel, pour consolider le projet — une suite au stage, pas une production du stage. L'un de ces tests a révélé une entrée de changelog mal classée dans les données existantes.</p>
+    </div>
+  </section>
+
+  <section class="block wide">
+    <h2>Compétences E5 mobilisées</h2>
+    <table class="competencies">
+      <thead><tr><th>Compétence</th><th>Preuve</th><th>Couverture</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Mettre à disposition un service</td>
+          <td>Service passé d'un poste de développeur à une adresse accessible à l'équipe, avec vérifications avant mise en ligne et documentation.</td>
+          <td class="level"><span class="level-tag level-strong">Forte</span></td>
+        </tr>
+        <tr>
+          <td>Travailler en mode projet</td>
+          <td>Six chantiers avec critères de validation, journal de bord, comptes rendus hebdomadaires.</td>
+          <td class="level"><span class="level-tag level-strong">Forte</span></td>
+        </tr>
+        <tr>
+          <td>Organiser son développement professionnel</td>
+          <td>Journal d'apprentissage, montée en compétence documentée sur Git, l'intégration continue et le DNS.</td>
+          <td class="level"><span class="level-tag level-strong">Solide</span></td>
+        </tr>
+        <tr>
+          <td>Gérer le patrimoine informatique</td>
+          <td>Mise en place des habilitations d'accès, vérification des conditions de continuité du service.</td>
+          <td class="level"><span class="level-tag level-partial">Partielle</span></td>
+        </tr>
+        <tr>
+          <td>Répondre aux incidents et aux demandes d'assistance</td>
+          <td>Aucune prise en charge de demande utilisateur pendant ce stage.</td>
+          <td class="level"><span class="level-tag level-none">Non couverte</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <nav class="case-nav shell">
+    <a href="index.html">← Retour au portfolio</a>
+    <a href="footbar.html">Projet suivant : FOOTBAR →</a>
+  </nav>
+</main>
+
+<footer class="site">
+  <div class="shell">
+    <span>Oskar Zurek — BTS SIO, option SLAM</span>
+    <span>Portfolio E5 — CNED</span>
+  </div>
+</footer>
+
+</body>
+</html>

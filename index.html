@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oskar Zurek — BTS SIO SLAM</title>
+<meta name="description" content="Portfolio de stages — BTS SIO option SLAM. Mise en production d'un site interne (Maxesport) et recalage de signaux pour l'analyse sportive (FOOTBAR).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="shell">
+    <a class="site-name" href="index.html">Oskar Zurek</a>
+    <nav class="site-nav">
+      <a href="maxesport.html">Maxesport</a>
+      <a href="footbar.html">FOOTBAR</a>
+      <a href="https://github.com/o-zurek" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero shell">
+    <p class="kicker">BTS SIO — option SLAM</p>
+    <h1>Un service mis en ligne. Un signal remis sur le même axe.</h1>
+    <p class="lede">Deux stages, deux problèmes différents : rendre accessible un outil interne qui ne tournait que sur un poste de développeur, puis recaler deux mesures de vitesse qui ne partagent pas la même horloge.</p>
+    <p class="schools">Candidat en école d'ingénieur à la rentrée prochaine — <strong>Polytech Paris-Saclay</strong>, <strong>EFREI</strong>, <strong>ISEP</strong>.</p>
+
+    <div class="schema">
+      <div class="schema-row">
+        <span class="schema-label">web — Maxesport</span>
+        <span class="node">poste dev</span><span class="edge"></span>
+        <span class="node">dépôt Git</span><span class="edge"></span>
+        <span class="node">CI</span><span class="edge"></span>
+        <span class="node">build</span><span class="edge"></span>
+        <span class="node">hébergeur</span><span class="edge"></span>
+        <span class="node">DNS</span><span class="edge warn"></span>
+        <span class="node accent-blue">navigateur</span>
+      </div>
+      <div class="schema-row">
+        <span class="schema-label">signal — FOOTBAR</span>
+        <span class="node">capteur · 50 Hz</span><span class="edge"></span>
+        <span class="node accent-green">interpolation</span><span class="edge"></span>
+        <span class="node">tracklet · 5 Hz</span><span class="edge"></span>
+        <span class="node accent-green">corrélation</span><span class="edge"></span>
+        <span class="node">décalage retenu</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cases shell">
+    <article class="case theme-blue">
+      <span class="num">01</span>
+      <div>
+        <p class="role">1re année · 5 semaines</p>
+        <h2><a href="maxesport.html">Maxesport — mise en production d'un site interne</a></h2>
+        <p class="summary">Le code applicatif existait déjà, développé par un salarié. Ma mission : le faire passer de « ça tourne sur un poste de développeur » à « c'est en ligne, protégé, déployé automatiquement, sur un nom de domaine ».</p>
+        <div class="stat-row">
+          <div class="stat"><span class="value">6</span><span class="label">chantiers menés</span></div>
+          <div class="stat"><span class="value">0</span><span class="label">ligne de code produit — pas l'objectif</span></div>
+          <div class="stat"><span class="value">1</span><span class="label">limite de sécurité assumée</span></div>
+        </div>
+        <a class="read-more" href="maxesport.html">Lire le dossier complet</a>
+      </div>
+    </article>
+
+    <article class="case theme-green">
+      <span class="num">02</span>
+      <div>
+        <p class="role">2e année · 5 semaines</p>
+        <h2><a href="footbar.html">FOOTBAR — recaler deux mesures de vitesse</a></h2>
+        <p class="summary">Un capteur porté et une reconstruction par vision par ordinateur mesurent la vitesse d'un joueur, mais sur deux horloges différentes. Un outil Python recherche automatiquement le décalage entre les deux signaux.</p>
+        <div class="stat-row">
+          <div class="stat"><span class="value">50 Hz / 5 Hz</span><span class="label">fréquences à concilier</span></div>
+          <div class="stat"><span class="value">2 / 10</span><span class="label">tracklets effectivement recalés</span></div>
+          <div class="stat"><span class="value">0,58</span><span class="label">meilleur score, écarté après vérification</span></div>
+        </div>
+        <a class="read-more" href="footbar.html">Lire le dossier complet</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="parcours shell">
+    <h2>Parcours</h2>
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="tl-date">1re année</span>
+        <div class="tl-body"><strong>Stage chez Maxesport</strong><span>Versionnement, déploiement continu, restriction d'accès, intégration continue, nom de domaine.</span></div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-date">2e année</span>
+        <div class="tl-body"><strong>Stage chez FOOTBAR</strong><span>Annotation de données sportives, supervision d'algorithmes de vision, outil Python de synchronisation de signaux.</span></div>
+      </div>
+      <div class="tl-item">
+        <span class="tl-date">À suivre</span>
+        <div class="tl-body"><strong>Projets de formation</strong><span>D'autres projets réalisés pendant le BTS viendront compléter ce portfolio.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact shell">
+    <h2>Me contacter</h2>
+    <p>Le code de chaque projet est disponible sur demande — les dépôts restent privés car ils contiennent de la documentation interne aux entreprises d'accueil.</p>
+    <div class="contact-links">
+      <a href="https://github.com/o-zurek" target="_blank" rel="noopener">github.com/o-zurek</a>
+      <a href="mailto:ton.email@exemple.com">ton.email@exemple.com</a>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="shell">
+    <span>Oskar Zurek — BTS SIO, option SLAM</span>
+    <span>Portfolio E5 — CNED</span>
+  </div>
+</footer>
+
+</body>
+</html>
